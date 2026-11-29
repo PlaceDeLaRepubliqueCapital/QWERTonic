@@ -56,7 +56,7 @@ public class Activitor : MonoBehaviour
                 audioSource.volume = originalVolume;
             }
 
-            PlaySound(Input.GetKey(KeyCode.LeftShift) ? sound2 : sound1);
+            PlaySound((CapsLockToggle.Locked || Input.GetKey(KeyCode.LeftShift)) ? sound2 : sound1);
         }
         else if (Input.GetKeyUp(key))
         {

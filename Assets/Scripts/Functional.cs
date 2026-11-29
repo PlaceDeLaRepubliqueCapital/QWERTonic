@@ -16,13 +16,11 @@ public class FunctionPress : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(key))
+        bool held = Input.GetKey(key);
+        if (key == KeyCode.LeftShift && CapsLockToggle.Locked)
         {
-            sr.color = new Color(0, 0, 0, 0.5f);
+            held = true;
         }
-        else if (Input.GetKeyUp(key))
-        {
-            sr.color = originalColor;
-        }
+        sr.color = held ? new Color(0, 0, 0, 0.5f) : originalColor;
     }
 }
